@@ -1,0 +1,51 @@
+Linux File Permissions
+
+Learned Linux file permissions (Read, Write, Execute).
+
+Understood permission values: 7, 5, 4.
+
+Practised changing permissions using chmod 777.
+
+Practised setting permissions using chmod 755.
+
+Understood Owner, Group, and Others permissions.
+
+Practised the grep command.
+
+Searched for specific text inside files using grep.
+
+Learned how to use the find command.
+
+Practised searching files and directories by name.
+
+Learned the tar archiving command.
+
+Created and managed TAR archives.
+
+Extracted files from TAR archives.
+
+Learned to create and extract .tar.gz compressed files.
+
+Linux Commands Practised
+
+ls -la
+
+grep
+
+chmod
+
+ln
+
+ln -s
+
+find
+
+tar
+
+Tomorrow's Tasks
+
+Practise Linux file permissions with different scenarios.
+
+Practise hard link and soft link commands.
+
+Explore additional Linux commands.
