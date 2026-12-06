@@ -1,10 +1,11 @@
 
 2hr - Practics Linux commands
 1hr - Engilish practics
-1.5hr - revise video
+2hr - revise video
 
 ## Tomorrow's Task
 
 # 2 hr coding
 # 1 hr English reading
-# 1 hr revise penidng topic
+# 1 hr revise pending topic
+# 1 hr watch git video
