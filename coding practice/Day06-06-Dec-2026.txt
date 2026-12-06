@@ -1,0 +1,49 @@
+git config --global user.name "mahajan"
+git config --global user.email "mukeshm90@gmail.com"
+
+
+git init
+
+git clone https://github.com/Mahajan0807/DEC2026_325_Pathnex.git
+
+git status
+
+git add Day03-03-Dec-2026.txt
+git add .
+
+git commit -m "day 3 content added"
+
+git log
+commit 059a0594ae766b8b848e7967af29e281e8281fd0 (HEAD -> 04-DEC-2026, origin/03-DEC-2026, 03-DEC-2026)
+Author: Mah
+Date:   Sun Dec 6 18:19:20 2026 +0000
+
+    day3 timing content added
+
+commit 1d57eec7a8aa0e32947b4d2a0d86f19e712a9a2a
+Author: Mah
+Date:   Sun Dec 6 18:14:50 2026 +0000
+
+    add day 3 content
+
+commit dbd905120492c370174a268f1c5bedfb41fab8e7 (origin/main, origin/HEAD, main)
+Author: Mah
+Date:   Thu Dec 3 19:07:04 2026 +0000
+
+git diff
+
+git branch # List branches
+git branch 04-DEC-2026
+
+git checkout
+git remote add origin
+
+git rebase --continue
+git reset --soft HEAD~1
+git reset --hard HEAD~1
+
+git stash
+git stash pop
+git fetch
+
+
