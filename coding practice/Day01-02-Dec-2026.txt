@@ -1,8 +1,0 @@
-mkdir devops
-cd devops
-touch test.txt
-echo "Learning Linux for DevOps" > test.txt
-cat test.txt
-cp test.txt backup.txt
-mv backup.txt linux.txt
-ls -l
