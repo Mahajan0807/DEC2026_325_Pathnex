@@ -1,0 +1,42 @@
+uname
+uname -a
+df -h
+
+du -sh .
+free -h
+uptime
+
+lscpu
+lspci
+lspci
+ifconfig
+ip a
+ping google.com
+ss -tuln
+netstat -tuln
+
+ss -tulnp
+
+ssh user@hostname
+ssh -i Pathnex.pem ec2-user@65.2.7.55
+
+scp -i Pathnex.pem tata ec2-user@65.2.5.77:~
+
+scp -i Pathnex.pem ec2-user@65.2.5.77:/home/ec2-user/file.txt .
+
+wget https://raw.githubusercontent.com/github/gitignore/main/README.md
+wget -O data.txt https://example.com/file.txt
+
+
+curl https://example.com                       
+curl -O https://example.com/file.zip           
+curl ifconfig.me
+
+crontab -e
+crontab -l
+crontab -r
+
+systemctl status cron
+
+systemctl status crond
+
