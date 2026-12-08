@@ -1,0 +1,29 @@
+# Day 07 – AWS Cloud Fundamentals
+**Date: 07 December 2026**
+
+Today, I learned about the following AWS and cloud infrastructure concepts:
+
+### 1. AWS Cloud vs On-Premises Infrastructure
+- **On-Premises:** Infrastructure such as servers, storage, and networking is hosted and managed within an organization's own data center.
+- **AWS Cloud:** Infrastructure is hosted on AWS, allowing organizations to use computing resources on demand without managing physical hardware.
+
+### 2. Cloud Service Models – IaaS, PaaS, SaaS
+- **IaaS (Infrastructure as a Service):** Provides virtual machines, storage, and networking. Example: AWS EC2.
+- **PaaS (Platform as a Service):** Provides a platform to develop and deploy applications without managing underlying infrastructure.
+- **SaaS (Software as a Service):** Provides ready-to-use software over the internet. Example: Gmail.
+
+### 3. AWS Landing Zone
+An AWS Landing Zone is a pre-configured and secure multi-account AWS environment that provides a foundation for managing cloud infrastructure.
+
+### 4. AWS Control Tower
+AWS Control Tower helps organizations set up and manage a secure multi-account AWS environment using predefined security policies, guardrails, and governance.
+
+### 5. Amazon EC2 (Elastic Compute Cloud)
+EC2 provides scalable virtual servers in AWS. It allows users to launch, configure, and manage virtual machines based on application requirements.
+
+### 6. AWS IAM (Identity and Access Management)
+IAM manages user identities, roles, groups, and permissions to securely control access to AWS resources.
+
+### 7. Amazon VPC (Virtual Private Cloud)
+VPC allows users to create an isolated virtual network in AWS where they can manage IP address ranges, subnets, route tables, internet gateways, and security configurations.
+
