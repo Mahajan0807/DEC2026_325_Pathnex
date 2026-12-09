@@ -1,0 +1,102 @@
+# AWS Advanced Services – Learning Notes
+**Date: 09 December 2026**
+
+Today, I learned about the following AWS services and their key functionalities.
+
+### 1. Amazon EKS (Elastic Kubernetes Service)
+**Purpose:** Managed Kubernetes service used to deploy and manage containerized applications.
+
+- Runs Kubernetes clusters on AWS.
+- Manages containerized applications using Kubernetes.
+- Supports integration with EC2 and Fargate.
+- Provides scalability and high availability.
+- Integrates with IAM, VPC, and CloudWatch.
+
+### 2. AWS Auto Scaling
+**Purpose:** Automatically adjusts computing resources based on application demand.
+
+- Automatically increases or decreases EC2 instances.
+- Maintains desired instance capacity.
+- Supports scaling based on CloudWatch metrics.
+- Improves application availability.
+- Helps optimize infrastructure costs.
+
+### 3. AWS Lambda
+**Purpose:** Serverless computing service that runs code without managing servers.
+
+- Executes code in response to events.
+- Supports multiple programming languages.
+- Automatically scales based on incoming requests.
+- Charges based on usage.
+- Integrates with S3, API Gateway, and DynamoDB.
+
+### 4. AWS Shield
+**Purpose:** Protects AWS applications against Distributed Denial of Service (DDoS) attacks.
+
+- Provides protection against DDoS attacks.
+- AWS Shield Standard protection is included automatically.
+- Shield Advanced provides additional protection.
+- Helps maintain application availability.
+- Integrates with CloudFront, Route 53, and ELB.
+
+### 5. AWS WAF (Web Application Firewall)
+**Purpose:** Protects web applications from common web attacks.
+
+- Filters incoming HTTP and HTTPS requests.
+- Blocks SQL injection and cross-site scripting (XSS) attempts.
+- Supports IP-based filtering.
+- Provides customizable security rules.
+- Integrates with CloudFront, ALB, and API Gateway.
+
+### 6. Amazon Inspector
+**Purpose:** Automatically identifies security vulnerabilities in AWS workloads.
+
+- Scans EC2 instances and container images.
+- Identifies software vulnerabilities.
+- Checks for unintended network exposure.
+- Provides security findings and risk information.
+- Helps improve infrastructure security.
+
+### 7. Amazon DynamoDB
+**Purpose:** Fully managed NoSQL database service.
+
+- Stores data in key-value and document formats.
+- Provides low-latency data access.
+- Automatically scales based on workload.
+- Supports backup and recovery.
+- Suitable for high-performance applications.
+
+### 8. Amazon Aurora
+**Purpose:** Fully managed relational database service.
+
+- Compatible with MySQL and PostgreSQL.
+- Provides high performance and availability.
+- Supports automated backups.
+- Offers read replicas for scaling read operations.
+- Integrates with AWS monitoring and security services.
+
+### 9. Amazon EDS
+**Purpose:** To be confirmed.
+
+Please verify whether this refers to Amazon EFS (Elastic File System), Amazon ECS (Elastic Container Service), or another AWS service before finalizing the notes.
+
+### 10. AWS KMS (Key Management Service)
+**Purpose:** Creates and manages encryption keys to protect data.
+
+- Creates and manages cryptographic keys.
+- Supports encryption and decryption operations.
+- Protects sensitive data stored in AWS.
+- Integrates with S3, EBS, RDS, and other services.
+- Provides key usage auditing through CloudTrail.
+
+### 11. AWS SSM (Systems Manager)
+**Purpose:** Helps centrally manage and operate AWS resources.
+
+- Provides secure access to EC2 using Session Manager.
+- Supports automated patch management.
+- Helps manage configurations across instances.
+- Provides Parameter Store for storing configuration values and secrets.
+- Supports automation and operational management.
+
+### Key Learning Outcome
+Understood AWS services related to container orchestration, automatic scaling, serverless computing, application security, vulnerability scanning, databases, encryption, and infrastructure management.
