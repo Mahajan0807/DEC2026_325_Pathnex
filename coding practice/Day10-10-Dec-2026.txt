@@ -1,0 +1,15 @@
+# AWS Learning – Day Completed Tasks (21–32)
+
+1. **Amazon Redshift:** Learned data warehousing, SQL analytics, columnar storage, and querying S3 data.
+2. **AWS DMS:** Understood database migration, continuous replication, and on-premises to AWS migration.
+3. **AWS Batch:** Learned batch job processing, job scheduling, and compute resource management.
+4. **AWS Glue:** Understood serverless ETL, data transformation, crawling, and data cataloging.
+5. **Amazon EFS:** Learned shared file storage, NFS protocol, and scalable storage for EC2.
+6. **Elastic Beanstalk:** Understood PaaS application deployment, auto-scaling, and monitoring.
+7. **Amazon CloudFront:** Learned CDN, edge locations, and low-latency content delivery.
+8. **AWS Snowball:** Understood secure physical data transfer and large-scale data migration to AWS.
+9. **AWS CodePipeline:** Learned automated CI/CD workflows and pipeline stages.
+10. **AWS CodeBuild:** Understood automated code compilation, testing, and build artifact generation.
+11. **AWS CodeDeploy:** Learned automated deployments and rolling and blue/green deployment strategies.
+12. **AWS X-Ray:** Understood distributed tracing, service maps, and application performance troubleshooting.
+
