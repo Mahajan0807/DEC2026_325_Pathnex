@@ -1,0 +1,97 @@
+AWS IAM (Identity and Access Management)
+
+Purpose: Manages secure access to AWS resources.
+
+Creates and manages users, groups, roles, and policies.
+
+Controls permissions to AWS services and resources.
+
+Supports Multi-Factor Authentication (MFA).
+
+Provides fine-grained access control.
+
+Helps maintain secure access and audit activities.
+
+2. Amazon VPC (Virtual Private Cloud)
+
+Purpose: Creates an isolated virtual network in AWS.
+
+Defines custom IP address ranges and subnets.
+
+Uses route tables to manage network traffic.
+
+Security Groups and NACLs control network access.
+
+Supports VPN and AWS Direct Connect.
+
+Enables multi-AZ deployment for high availability.
+
+3. Amazon S3 (Simple Storage Service)
+
+Purpose: Provides scalable object storage for data.
+
+Stores files, backups, logs, and application data.
+
+Offers different storage classes based on access requirements.
+
+Supports encryption for data security.
+
+Provides versioning to recover previous object versions.
+
+Integrates with Lambda and CloudFront.
+
+4. AWS Systems Manager – Session Manager
+
+Purpose: Provides secure remote access to EC2 instances without SSH or RDP.
+
+Allows access without opening inbound SSH/RDP ports.
+
+Supports access to instances in private subnets.
+
+Does not require a public IP address.
+
+Provides session logging and auditing.
+
+Helps securely manage EC2 instances.
+
+5. Amazon Route 53
+
+Purpose: AWS DNS service used to manage domain names and route traffic.
+
+Converts domain names into IP addresses through DNS resolution.
+
+Supports domain registration and DNS management.
+
+Provides routing policies such as weighted, latency-based, and geolocation.
+
+Supports health checks and DNS failover.
+
+Integrates with CloudFront and Elastic Load Balancing.
+
+6. AWS CloudTrail
+
+Purpose: Records and monitors activities performed in an AWS account.
+
+Tracks AWS API calls and user activities.
+
+Records changes made to AWS resources.
+
+Stores audit logs in S3.
+
+Helps with security investigations and compliance.
+
+Integrates with CloudWatch for monitoring and alerts.
+
+7. Amazon CloudWatch
+
+Purpose: Monitors AWS resources and application performance.
+
+Collects metrics, logs, and events.
+
+Monitors EC2 CPU utilization and other resource metrics.
+
+Creates alarms based on predefined thresholds.
+
+Provides dashboards for monitoring system health.
+
+Integrates with Auto Scaling and Lambda for automation.
