@@ -1,0 +1,45 @@
+FROM python:3.12-slim
+
+WORKDIR /App/
+
+COPY App/requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY App/ .
+
+CMD ["python", "main.py"]
+
+
+output: docker run mukesh_app
+Welcome to Dockerfile Practical!
+Application: DevOps Training
+Developer: Mukesh
+Environment: development
+Current Time: 2026-12-12 10:30:40.221073
+
+
+FROM node:26-bookworm-slim AS dependencies
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --omit=dev --no-audit --no-fund
+
+# Stage 2: runtime image. Build tooling/dependency installation is not repeated here.
+FROM node:26-bookworm-slim AS runtime
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY --chown=node:node . .
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]
+
+cammnads:40e17e6057a7   node-app:1.0           "docker-entrypoint.s…"   6 seconds ago   Up 5 seconds                  0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   node-container
+
+docker build -t node-app:1.0 ./docker-multistack-practice/node-app
+[+] Building 34.8s (12/12) FINISHED                                
+
+Output:{
+  "application": "Node.js Docker Demo",
+  "message": "Hello from an Express application running in a container!"
+}
