@@ -1,0 +1,13 @@
+Todays timings details:
+1hr - I had revised morning video
+3hr I had learned more about docker and practics writing dockerfile for diffrent programming languages
+30 min english practics
+2hr learned about kubernated theory 
+1hr prepration of introduction video
+Tomorrow's Task
+
+# 2 hr coding on kubernates concepts 
+# 1 Introduction video Prepartion
+# 3 hr revise pending topic
+# 2 hr revised tommorrow's video and prepartion for evening class.
+~

@@ -1,0 +1,156 @@
+Day 12 - 12 December 2026
+
+Kubernetes Architecture, Namespace and Services
+
+1. Kubernetes Architecture
+
+Learned about Kubernetes architecture and its main components. Kubernetes follows a master-worker node architecture (Control Plane and Worker Nodes).
+
+A. Control Plane Components
+
+The Control Plane manages and maintains the overall Kubernetes cluster.
+
+API Server (kube-apiserver)
+
+Acts as the entry point for all Kubernetes API requests.
+
+Communicates with kubectl and other Kubernetes components.
+
+Validates and processes cluster requests.
+
+etcd
+
+Distributed key-value store.
+
+Stores Kubernetes cluster configuration and state.
+
+Maintains information about Pods, Nodes, Services and other resources.
+
+Scheduler (kube-scheduler)
+
+Responsible for scheduling Pods on Worker Nodes.
+
+Selects suitable nodes based on available resources and scheduling requirements.
+
+Controller Manager (kube-controller-manager)
+
+Runs different controllers to maintain the desired cluster state.
+
+Monitors resources and takes corrective actions when the actual state differs from the desired state.
+
+Cloud Controller Manager
+
+Integrates Kubernetes with cloud provider services.
+
+Helps manage cloud resources such as load balancers, networking and storage.
+
+B. Worker Node Components
+
+Worker Nodes are responsible for running containerized applications.
+
+Kubelet
+
+Communicates with the API Server.
+
+Ensures containers inside Pods are running as expected.
+
+Kube-proxy
+
+Manages network rules on nodes.
+
+Helps enable communication between Services and Pods.
+
+Container Runtime
+
+Responsible for running containers.
+
+Examples: containerd and CRI-O.
+
+Pods
+
+Smallest deployable unit in Kubernetes.
+
+A Pod can contain one or multiple containers.
+
+2. Kubernetes Namespace
+
+A Namespace is a logical mechanism used to organize and isolate Kubernetes resources within a single cluster.
+
+Why do we use Namespaces?
+
+Separate development, testing and production environments.
+
+Organize resources based on teams or applications.
+
+Apply resource quotas and access controls.
+
+Avoid naming conflicts between resources in different namespaces.
+
+Common Kubernetes Namespaces
+
+default - Default namespace for resources.
+
+kube-system - Contains Kubernetes system components.
+
+kube-public - Publicly readable namespace.
+
+kube-node-lease - Stores node heartbeat information.
+
+Namespace Commands
+
+# List all namespaces
+kubectl get namespaces
+
+# Create a namespace
+kubectl create namespace dev
+
+# Get namespaces
+kubectl get ns
+
+# Create a Pod in a specific namespace
+kubectl run nginx --image=nginx -n dev
+
+# List Pods in a namespace
+kubectl get pods -n dev
+
+# Describe a namespace
+kubectl describe namespace dev
+
+# Delete a namespace
+kubectl delete namespace dev
+
+3. Kubernetes Services
+
+A Service is an abstraction that provides a stable network endpoint to access a group of Pods.
+
+Since Pod IP addresses can change when Pods are recreated, Services provide a stable way to communicate with applications.
+
+Types of Kubernetes Services
+
+1. ClusterIP
+
+Default Service type.
+
+Exposes an application internally within the Kubernetes cluster.
+
+Used for communication between internal applications.
+
+2. NodePort
+
+Exposes an application through a port on each Worker Node.
+
+Makes the application accessible from outside the cluster using Node IP and NodePort.
+
+3. LoadBalancer
+
+Exposes an application through an external load balancer.
+
+Commonly used in cloud environments such as AWS and Azure.
+
+Cloud providers can provision external load balancers.
+
+4. ExternalName
+
+Maps a Kubernetes Service to an external DNS name.
+
+Uses DNS CNAME records instead of proxying traffic to Pods.
