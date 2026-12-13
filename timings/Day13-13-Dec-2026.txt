@@ -1,0 +1,13 @@
+Todays timings details:
+2hr - I had revised morning video
+2hr - create a kubernates eks cluster 
+30 min english practics
+1hr kubernetes command practics
+1hr prepration of introduction video
+
+Tomorrow's Task
+
+# 2 hr coding on kubernates concepts
+# 1 Introduction video Prepartion
+# 1hr revise pending topic
+
