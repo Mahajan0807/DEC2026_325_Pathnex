@@ -1,0 +1,71 @@
+# List deployments
+kubectl get deployments
+
+# List deployments in all namespaces
+kubectl get deployments -A
+
+# Describe deployment
+kubectl describe deployment pathnex-dev
+
+# Check deployment status
+kubectl rollout status deployment/pathnex-dev
+
+# Check deployment history
+kubectl rollout history deployment/pathnex-dev
+
+# Check a specific revision
+kubectl rollout history deployment/pathnex-dev --revision=2
+
+# Restart deployment
+kubectl rollout restart deployment/pathnex-dev
+
+# Rollback deployment
+kubectl rollout undo deployment/pathnex-dev
+
+# Scale deployment
+kubectl scale deployment pathnex-dev --replicas=3
+
+
+# Check deployment in a specific namespace
+kubectl get deployment -n dev
+
+# List ReplicaSets
+kubectl get rs
+
+# List ReplicaSets across all namespaces
+kubectl get rs -A
+
+# Describe ReplicaSet
+kubectl describe rs pathnex_new
+
+
+# Check Pods managed by a ReplicaSet
+kubectl get pods -l app=nginx
+
+# Check ReplicaSet events
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+# Check ReplicaSet labels and selectors
+kubectl describe rs pathnex_new
+
+# List StatefulSets
+kubectl get statefulsets
+
+# Short form
+kubectl get sts
+
+# Describe StatefulSet
+kubectl describe sts pathnex_db
+
+# Check StatefulSet status
+kubectl get sts -o wide
+
+# Check StatefulSet Pods
+kubectl get pods -l app=mysql
+
+# Check StatefulSet rollout status
+kubectl rollout status statefulset/<statefulset-name>
+
+
+# Scale StatefulSet
+kubectl scale sts pathnext_db --replicas=3
