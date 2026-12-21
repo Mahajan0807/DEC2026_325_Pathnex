@@ -1,0 +1,11 @@
+Todays timings details:
+2hr - I had revised morning video
+2hr - create helm chart in local and run helm commands for practics
+30 min english practics
+
+
+Tomorrow's Task
+
+# 2 hr coding on helm charts
+# 1 Introduction video Prepartion
+# 1hr revise pending topic
