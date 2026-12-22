@@ -1,0 +1,13 @@
+Todays timings details:
+2hr - I had revised morning video
+3hr - Terraform coding practics
+2hr- Readig Ansible theory.
+30 min english practics
+
+
+Tomorrow's Task
+
+# 2 hr coding on ansible playbooks
+# 1 Introduction video Prepartion
+# 1hr revise pending topic
+#2hr- revise Ansible theory topics
