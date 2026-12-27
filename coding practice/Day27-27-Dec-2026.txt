@@ -1,0 +1,441 @@
+
+name: Terraform Infrastructure Apply
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: "Select infrastructure component"
+        required: true
+        type: choice
+        options:
+          - bootstrap
+          - ecr
+          - eks
+
+      plan_run_id:
+        description: "Successful infra-plan workflow run ID"
+        required: true
+        type: string
+
+      bootstrap_backend_mode:
+        description: "Bootstrap state mode"
+        required: true
+        type: choice
+        options:
+          - local
+          - remote
+        default: local
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+env:
+  AWS_REGION: ap-south-1
+  TF_IN_AUTOMATION: true
+
+concurrency:
+  group: terraform-write-${{ inputs.component }}
+  cancel-in-progress: false
+
+jobs:
+  terraform-apply:
+    name: Apply ${{ inputs.component }}
+    runs-on: ubuntu-latest
+
+    environment: dev-infrastructure
+
+    steps:
+      
+      - name: Verify plan run and retrieve source commit
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RUN_ID: ${{ inputs.plan_run_id }}
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          RUN=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${PLAN_RUN_ID}")
+
+          test "$(jq -r '.name' <<< "$RUN")" = "Terraform Infrastructure Plan"
+          test "$(jq -r '.path' <<< "$RUN")" = ".github/workflows/infra-plan.yml"
+          test "$(jq -r '.event' <<< "$RUN")" = "workflow_dispatch"
+          test "$(jq -r '.status' <<< "$RUN")" = "completed"
+          test "$(jq -r '.conclusion' <<< "$RUN")" = "success"
+          test "$(jq -r '.head_branch' <<< "$RUN")" = "main"
+
+          ARTIFACTS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${PLAN_RUN_ID}/artifacts")
+
+          jq -e --arg name "terraform-plan-${COMPONENT}" \
+            '.artifacts[] | select(.name == $name and .expired == false)' \
+            <<< "$ARTIFACTS" > /dev/null
+
+          SHA=$(jq -r '.head_sha' <<< "$RUN")
+          test -n "$SHA"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.plan.outputs.sha }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.4"
+          terraform_wrapper: false
+
+      - name: Select Terraform directory
+        id: config
+        shell: bash
+        env:
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          case "$COMPONENT" in
+            bootstrap)
+              echo "directory=infrastructure/bootstrap" >> "$GITHUB_OUTPUT"
+              ;;
+            ecr)
+              echo "directory=infrastructure/ecr" >> "$GITHUB_OUTPUT"
+              ;;
+            eks)
+              echo "directory=infrastructure/eks" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Invalid component"
+              exit 1
+              ;;
+          esac
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Download reviewed Terraform plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan-${{ inputs.component }}
+          path: ${{ steps.config.outputs.directory }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.plan_run_id }}
+
+      - name: Initialize Terraform
+        working-directory: ${{ steps.config.outputs.directory }}
+        shell: bash
+        env:
+          COMPONENT: ${{ inputs.component }}
+          BACKEND_MODE: ${{ inputs.bootstrap_backend_mode }}
+        run: |
+          if [[ "$COMPONENT" == "bootstrap" && "$BACKEND_MODE" == "local" ]]; then
+            terraform init -backend=false -input=false
+          else
+            terraform init -input=false
+          fi
+
+      - name: Apply reviewed Terraform plan
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: |
+          terraform apply \
+            -input=false \
+            -lock-timeout=5m \
+            tfplan
+
+      - name: Migrate initial bootstrap state to S3
+        if: inputs.component == 'bootstrap' && inputs.bootstrap_backend_mode == 'local'
+        working-directory: infrastructure/bootstrap
+        run: |
+          terraform init \
+            -migrate-state \
+            -force-copy \
+            -input=false
+
+      - name: Verify Terraform state
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: terraform state list
+###terraform plan.yml
+
+
+name: Terraform Infrastructure Plan
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: "Select infrastructure component"
+        required: true
+        type: choice
+        options:
+          - bootstrap
+          - ecr
+          - eks
+
+      bootstrap_backend_mode:
+        description: "Bootstrap state mode (used only for bootstrap)"
+        required: true
+        type: choice
+        options:
+          - local
+          - remote
+        default: local
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: ap-south-1
+  TF_IN_AUTOMATION: true
+
+jobs:
+  terraform-plan:
+    name: Plan ${{ inputs.component }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_PLAN_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.4"
+          terraform_wrapper: false
+
+      - name: Select Terraform directory
+        id: config
+        shell: bash
+        env:
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          case "$COMPONENT" in
+            bootstrap)
+              echo "directory=infrastructure/bootstrap" >> "$GITHUB_OUTPUT"
+              ;;
+            ecr)
+              echo "directory=infrastructure/ecr" >> "$GITHUB_OUTPUT"
+              ;;
+            eks)
+              echo "directory=infrastructure/eks" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Invalid component"
+              exit 1
+              ;;
+          esac
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive infrastructure/
+
+      - name: Initialize Terraform
+        working-directory: ${{ steps.config.outputs.directory }}
+        shell: bash
+        env:
+          COMPONENT: ${{ inputs.component }}
+          BACKEND_MODE: ${{ inputs.bootstrap_backend_mode }}
+        run: |
+          if [[ "$COMPONENT" == "bootstrap" && "$BACKEND_MODE" == "local" ]]; then
+            terraform init -input=false -reconfigure
+          else
+            terraform init -input=false
+          fi
+
+      - name: Validate Terraform
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: terraform validate
+
+      - name: Generate Terraform plan
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: |
+          terraform plan \
+            -input=false \
+            -lock-timeout=5m \
+            -out=tfplan
+
+      - name: Export readable plan
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: |
+          terraform show -no-color tfplan > tfplan.txt
+
+      - name: Upload Terraform plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan-${{ inputs.component }}
+          path: |
+            ${{ steps.config.outputs.directory }}/tfplan
+            ${{ steps.config.outputs.directory }}/tfplan.txt
+          retention-days: 5
+          if-no-files-found: error
+###destroy yml 
+
+
+name: Terraform Infrastructure Destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: "Select infrastructure to destroy"
+        required: true
+        type: choice
+        options:
+          - ecr
+          - eks
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AWS_REGION: ap-south-1
+  TF_IN_AUTOMATION: true
+
+concurrency:
+  group: terraform-write-${{ inputs.component }}
+  cancel-in-progress: false
+
+jobs:
+  destroy-plan:
+    name: Generate Destroy Plan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.4"
+          terraform_wrapper: false
+
+      - name: Select Terraform directory
+        id: config
+        shell: bash
+        env:
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          case "$COMPONENT" in
+            ecr)
+              echo "directory=infrastructure/ecr" >> "$GITHUB_OUTPUT"
+              ;;
+            eks)
+              echo "directory=infrastructure/eks" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Invalid destroy target"
+              exit 1
+              ;;
+          esac
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_PLAN_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Initialize Terraform
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: terraform init -input=false
+
+      - name: Validate Terraform
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: terraform validate
+
+      - name: Generate destroy plan
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: |
+          terraform plan \
+            -destroy \
+            -input=false \
+            -lock-timeout=5m \
+            -out=destroy.tfplan
+
+      - name: Export readable destroy plan
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: |
+          terraform show -no-color destroy.tfplan > destroy-plan.txt
+
+      - name: Upload destroy plan
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-destroy-plan-${{ inputs.component }}
+          path: |
+            ${{ steps.config.outputs.directory }}/destroy.tfplan
+            ${{ steps.config.outputs.directory }}/destroy-plan.txt
+          retention-days: 5
+          if-no-files-found: error
+
+  destroy-apply:
+    name: Approval and Destroy
+    needs: destroy-plan
+    runs-on: ubuntu-latest
+
+    environment: dev-infrastructure
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.4"
+          terraform_wrapper: false
+
+      - name: Select Terraform directory
+        id: config
+        shell: bash
+        env:
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          case "$COMPONENT" in
+            ecr)
+              echo "directory=infrastructure/ecr" >> "$GITHUB_OUTPUT"
+              ;;
+            eks)
+              echo "directory=infrastructure/eks" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Invalid destroy target"
+              exit 1
+              ;;
+          esac
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_TERRAFORM_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Initialize Terraform
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: terraform init -input=false
+
+      - name: Download destroy plan
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-destroy-plan-${{ inputs.component }}
+          path: ${{ steps.config.outputs.directory }}
+
+      - name: Apply approved destroy plan
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: |
+          terraform apply \
+            -input=false \
+            -lock-timeout=5m \
+            destroy.tfplan
+
+      - name: Verify remaining resources in Terraform state
+        working-directory: ${{ steps.config.outputs.directory }}
+        run: terraform state list
+
+
