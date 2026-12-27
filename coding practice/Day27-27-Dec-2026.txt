@@ -434,6 +434,8 @@ jobs:
             -lock-timeout=5m \
             destroy.tfplan
 
+
+
       - name: Verify remaining resources in Terraform state
         working-directory: ${{ steps.config.outputs.directory }}
         run: terraform state list

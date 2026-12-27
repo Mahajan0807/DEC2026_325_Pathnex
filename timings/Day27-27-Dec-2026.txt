@@ -10,3 +10,4 @@ Tomorrow's Task
 # 1 Introduction video Prepartion
 # 1hr revise pending topic
 # handson practics on some k8s concepts
+# 2hr revise git and docker concepts
