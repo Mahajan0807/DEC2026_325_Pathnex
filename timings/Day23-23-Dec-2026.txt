@@ -1,0 +1,12 @@
+Todays timings details:
+2hr - I had revised morning video
+3hr - Practiced on CI/CD workflow coding and debugging
+30 min english practics
+
+
+Tomorrow's Task
+
+# 2 hr coding practics 
+# 1 Introduction video Prepartion
+# 1hr revise pending topic
+# handson practics on some k8s concepts
