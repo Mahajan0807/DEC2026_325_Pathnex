@@ -1,0 +1,14 @@
+Todays timings details:
+2hr - I had revised morning video
+4hr - Practiced on CI/CD workflow coding and debugging
+30 min english practics
+2hr Revise Argocd video
+
+
+Tomorrow's Task
+
+# 5 hr coding practics
+# 1 Introduction video Prepartion
+# 1hr revise Pending concepts of helm charts
+# handson practics on some k8s concepts
+# 2hr revise monitoring tools video
